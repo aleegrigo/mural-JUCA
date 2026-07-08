@@ -1,0 +1,280 @@
+:root {
+  color-scheme: dark;
+  --bg: #11100e;
+  --panel: #1b1916;
+  --panel-2: #25211c;
+  --text: #f4efe5;
+  --muted: #b8ad9e;
+  --line: #51483d;
+  --accent: #d95f35;
+  --accent-2: #f0b45b;
+  --danger: #b53b3b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  min-height: 42px;
+  border: 0;
+  border-radius: 6px;
+  padding: 0 16px;
+  background: var(--accent);
+  color: #fff8ef;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(1.08);
+}
+
+.ghost {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+}
+
+.danger {
+  background: var(--danger);
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px clamp(16px, 3vw, 32px);
+  border-bottom: 1px solid var(--line);
+  background: rgba(17, 16, 14, 0.92);
+  backdrop-filter: blur(10px);
+}
+
+.topbar h1,
+.qr-panel h2,
+.editor h2,
+.drawer h2 {
+  margin: 0;
+  letter-spacing: 0;
+}
+
+.eyebrow,
+.drawer-kicker,
+.small {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.actions,
+.qr-actions,
+.form-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.viewer {
+  overflow-x: auto;
+  overflow-y: hidden;
+  border-bottom: 1px solid var(--line);
+  background: #070706;
+}
+
+.mural-stage {
+  position: relative;
+  width: min(100vw, 2560px);
+  min-width: 980px;
+  margin: 0 auto;
+}
+
+.mural-stage img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hotspots {
+  position: absolute;
+  inset: 0;
+}
+
+.hotspot {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  transform: translate(-50%, -50%);
+  border: 2px solid rgba(255, 248, 239, 0.95);
+  border-radius: 50%;
+  background: rgba(217, 95, 53, 0.76);
+  box-shadow: 0 0 0 6px rgba(217, 95, 53, 0.22), 0 10px 24px rgba(0, 0, 0, 0.45);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+
+.hotspot:focus-visible {
+  outline: 3px solid var(--accent-2);
+  outline-offset: 5px;
+}
+
+body.editing .hotspot {
+  background: rgba(240, 180, 91, 0.86);
+}
+
+.drawer,
+.qr-panel,
+.editor {
+  margin: 18px clamp(16px, 3vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.drawer {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: 20;
+  width: min(420px, calc(100vw - 36px));
+  padding: 24px;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.4);
+}
+
+.drawer[hidden] {
+  display: none;
+}
+
+.drawer h2 {
+  margin-bottom: 10px;
+}
+
+.drawer p:last-child {
+  margin-bottom: 0;
+  color: #ded4c7;
+  line-height: 1.5;
+}
+
+.icon-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 34px;
+  min-height: 34px;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: transparent;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.qr-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: center;
+  padding: 22px;
+}
+
+.qr-panel[hidden],
+.editor[hidden] {
+  display: none;
+}
+
+.qr-panel p {
+  max-width: 720px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.qr {
+  width: 180px;
+  height: 180px;
+  padding: 10px;
+  border-radius: 8px;
+  background: #fff;
+}
+
+label {
+  display: grid;
+  gap: 7px;
+  color: var(--muted);
+}
+
+input,
+textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 10px 12px;
+  background: var(--panel-2);
+  color: var(--text);
+}
+
+textarea {
+  resize: vertical;
+}
+
+.editor {
+  padding: 22px;
+}
+
+.editor p {
+  max-width: 760px;
+  color: var(--muted);
+}
+
+#personForm {
+  display: grid;
+  gap: 14px;
+  max-width: 760px;
+}
+
+.form-row label {
+  min-width: 120px;
+  flex: 1;
+}
+
+@media (max-width: 720px) {
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .mural-stage {
+    min-width: 760px;
+  }
+
+  .drawer {
+    left: 50%;
+    top: 50%;
+    width: auto;
+  }
+
+  .qr-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .qr {
+    width: 156px;
+    height: 156px;
+  }
+}
